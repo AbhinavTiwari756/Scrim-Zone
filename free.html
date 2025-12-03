@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ignite Battle Royale - College Free Fire Event</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --accent: #ff4500;
+      --accent2: #ff8a00;
+      --bg-1: #050b16;
+      --bg-2: #071022;
+      --muted: #9fb1c9;
+      --card-bg: rgba(0,0,0,0.6);
+      --glass: rgba(4,8,18,0.7);
+      --glass-border: rgba(255,255,255,0.04);
+      --radius: 12px;
+      --maxWidth: 1180px;
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      font-family: 'Roboto', sans-serif;
+      background: linear-gradient(180deg,var(--bg-1),var(--bg-2));
+      color: #e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      scroll-behavior: smooth;
+    }
+
+    .container { max-width: var(--maxWidth); }
+
+    /* NAV */
+    /* .navbar-custom{
+      position: sticky;
+      top:0;
+      z-index:1050;
+      background: var(--glass);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--glass-border);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+    } */
+
+
+    /* ---------- Mobile nav / hamburger (replacement) ---------- */
+/* header must be on top to allow absolute menu inside it */
+.navbar-custom {
+  position: sticky;
+  top: 0;
+  z-index: 1200; /* keep navbar above page content */
+}
+
+/* toggle button */
+#menuToggleBtn {
+  display: none;
+  background: transparent;
+  border: none;
+  font-size: 28px;
+  color: var(--accent);
+  cursor: pointer;
+  z-index: 1301; /* above dropdown */
+}
+
+/* mobile styles */
+@media (max-width: 991px) {
+  #menuToggleBtn { display: inline-block; }
+
+  /* make header container position:relative so absolute nav positions relative to it */
+  .navbar-custom > .container { position: relative; }
+
+  /* expanded mobile menu: absolute under the header container */
+  #navLinks {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    margin: 0;
+    background: linear-gradient(180deg, rgba(7,16,28,1), rgba(9,18,30,1));
+    border-top: 1px solid var(--glass-border);
+    overflow: hidden;
+    max-height: 0;                 /* collapsed */
+    transition: max-height 320ms ease, box-shadow 320ms ease;
+    box-shadow: 0 6px 30px rgba(2,6,12,0.45);
+    z-index: 1300;                 /* above hero etc. */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0;
+  }
+
+  /* when open */
+  #navLinks.show {
+    padding: 12px 0 18px;
+    max-height: 420px; /* big enough for items; adjust if you add more links */
+  }
+
+  /* links stack and are large touch targets */
+  #navLinks a {
+    display: block;
+    width: 90%;
+    text-align: center;
+    padding: 12px 10px;
+    margin: 6px 0;
+    font-size: 1.05rem;
+    color: var(--muted);
+    text-decoration: none;
+    border-radius: 10px;
+    pointer-events: auto; /* ensure clicks are allowed */
+  }
+
+  #navLinks a:hover {
+    background: rgba(255,255,255,0.03);
+    color: #fff;
+    transform: none;
+  }
+
+  /* keep CTA buttons looking like buttons but full-width on mobile */
+  #navLinks .cta-btn {
+    width: 86%;
+    text-align: center;
+    padding: 10px 12px;
+  }
+}
+
+
+
+    .brand-logo{ width:48px; height:48px; border-radius:10px; object-fit:cover; }
+    .brand-title{ font-family: 'Orbitron', sans-serif; color:var(--accent); font-weight:700; }
+    .brand-sub{ font-size:12px; color:var(--muted); }
+
+    .nav-links a { color:var(--muted); text-decoration:none; }
+    .nav-links a:hover{ color:#fff; }
+
+    .cta-btn{ background: linear-gradient(90deg,var(--accent),var(--accent2)); color:#fff; font-weight:700; border-radius:50px; padding:8px 14px; }
+
+    /* Hero */
+    .hero{
+      min-height: calc(100vh - 80px);
+      display:flex; align-items:center; justify-content:center; text-align:center; padding:80px 20px 60px;
+      background-image: url('https://images.unsplash.com/photo-1579546929518-9e396f3cc809?auto=format&fit=crop&w=1920&q=60');
+      background-size:cover; background-position:center; position:relative;
+    }
+    .hero::after{ content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(10,10,10,0.45), rgba(0,0,0,0.55)); }
+    .hero > .hero-inner{ position:relative; z-index:2; max-width:980px; }
+    .hero h1{ font-family:'Orbitron', monospace; font-size:clamp(2rem,5vw,3.8rem); color:var(--accent); text-shadow:0 0 18px rgba(255,69,0,0.25); }
+    .hero p{ font-size:clamp(1rem,2.2vw,1.3rem); color:#f3f7fb; margin-bottom:1.5rem; }
+
+    /* Sections & cards */
+    .section{ padding:60px 20px; }
+    .event-card{ background:var(--card-bg); border:1px solid rgba(255,69,0,0.12); border-radius: var(--radius); padding:24px; }
+    .event-card h4{ color:var(--accent); font-family:'Orbitron',sans-serif; }
+
+    .countdown{ font-family:'Orbitron', monospace; font-size:1.4rem; color:var(--accent); }
+
+    /* Gallery */
+    .gallery img{ width:100%; height:220px; object-fit:cover; border-radius:10px; transition:transform .25s ease; }
+    .gallery img:hover{ transform:scale(1.04); }
+
+    footer{ background:#000; padding:18px 0; text-align:center; }
+
+    /* Forms */
+    .form-control{ background: rgba(255,255,255,0.05); border:1px solid rgba(255,69,0,0.12); color:#fff; }
+    .form-control::placeholder{ color:#c9d6e6; }
+
+
+/* Responsive nav toggle */
+#menuToggleBtn {
+  display: none;
+  background: transparent;
+  border: none;
+  font-size: 28px;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+@media (max-width: 991px) {
+  #menuToggleBtn {
+    display: inline-block;
+  }
+
+  #navLinks {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    background: var(--bg-2);
+    flex-direction: column;
+    align-items: center;
+    padding: 15px 0;
+    border-top: 1px solid var(--glass-border);
+    display: none;
+    animation: fadeIn 0.3s ease;
+  }
+
+  #navLinks.show {
+    display: flex;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .nav-links a {
+    padding: 8px 0;
+    font-size: 1rem;
+  }
+}
+
+
+    /* small tweaks */
+    .small-muted{ color:var(--muted); font-size:0.9rem; }
+
+
+  </style>
+</head>
+<body>
+
+  <!-- Header / Navbar -->
+  <!-- <header class="navbar-custom">
+    <div class="container d-flex align-items-center justify-content-between py-2">
+      <div class="d-flex align-items-center gap-3">
+        <img src="pic.webp" onerror="this.onerror=null;this.src='https://via.placeholder.com/64x64/ff4500/1a1a1a?text=IG'" alt="logo" class="brand-logo">
+        <div>
+          <div class="brand-title">SCRIM ZONE</div>
+          <div class="brand-sub">E-Sports • 2025</div>
+        </div>
+      </div>
+
+      <div class="d-flex align-items-center">
+        <nav id="navLinks" class="nav-links d-flex align-items-center gap-3 me-3">
+          <a class="nav-link" href="#about">About</a>
+          <a class="nav-link" href="#modes">Modes</a>
+          <a class="nav-link" href="#schedule">Schedule</a>
+          <a class="nav-link" href="#prizes">Prizes</a>
+          <a class="nav-link cta-btn" href="https://forms.gle/H55jAKADCWng9jsv6" target="_blank" rel="noopener">Register</a>
+          <a class="nav-link btn btn-sm ms-2 cta-btn" href="index.html" target="_blank" rel="noopener">BGMI</a>
+        </nav>
+        <button id="menuToggleBtn" aria-expanded="false" aria-controls="navLinks">☰</button>
+      </div>
+    </div>
+  </header> -->
+
+
+  <header class="navbar-custom">
+  <div class="container d-flex align-items-center justify-content-between py-2">
+    <div class="d-flex align-items-center gap-3">
+      <img src="/photo/pic.webp"
+           onerror="this.onerror=null;this.src='https://via.placeholder.com/64x64/ff4500/1a1a1a?text=IG'"
+           alt="logo" class="brand-logo">
+      <div>
+        <div class="brand-title">SCRIM ZONE</div>
+        <div class="brand-sub">E-Sports • 2025</div>
+      </div>
+    </div>
+
+    <div class="d-flex align-items-center">
+      <!-- nav links -->
+      <nav id="navLinks" class="nav-links d-flex align-items-center gap-3 me-3" aria-label="Primary navigation">
+        <a class="nav-link" href="#about">About</a>
+        <a class="nav-link" href="#modes">Modes</a>
+        <a class="nav-link" href="#schedule">Schedule</a>
+        <a class="nav-link" href="#prizes">Prizes</a>
+        <a class="nav-link cta-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSe_sYvXpPS7yel8930qNNFZKN5VlB44hjQdYtdmlyUJp00LVA/viewform?usp=publish-editor" target="_blank" rel="noopener">Register</a>
+        <a class="nav-link btn btn-sm ms-2 cta-btn" href="index.html" target="_blank" rel="noopener">BGMI</a>
+      </nav>
+
+      <!-- hamburger -->
+      <button id="menuToggleBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle menu">☰</button>
+    </div>
+  </div>
+</header>
+
+
+
+  <!-- Hero -->
+  <section id="home" class="hero">
+    <div class="hero-inner text-center">
+      <h1>Welcome to Ignite Battle Royale</h1>
+      <p>Join the ultimate Free Fire tournament! Squad up and battle for glory — fun, fair play and great prizes await.</p>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSe_sYvXpPS7yel8930qNNFZKN5VlB44hjQdYtdmlyUJp00LVA/viewform?usp=publish-editor" class="btn cta-btn btn-lg">Register Now</a>
+    </div>
+  </section>
+
+  <!-- Event Details -->
+  <section id="about" class="section">
+    <div class="container">
+      <h2 class="text-center mb-4" style="font-family:'Orbitron',sans-serif;color:var(--accent);">Event Details</h2>
+
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="event-card h-100 text-center">
+            <h4>Date &amp; Time</h4>
+            <p class="mb-0">Monday, <strong id="eventDateLabel">Dec 08, 2025</strong><br>2:00 PM - 6:00 PM (Local Host)</p>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="event-card h-100">
+            <h4>Rules</h4>
+            <ul class="mb-0">
+              <li>Squad mode only (4 players per team)</li>
+              <li>Official Free Fire app required</li>
+              <li>No cheats — zero tolerance</li>
+              <li>Entry fee: ₹300 | ₹500 | ₹700 per students</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="event-card h-100 text-center">
+            <h4>Prizes</h4>
+            <p class="mb-0">1st Place: ₹7,000 + Free Fire Diamonds<br>2nd Place: ₹5,000<br>3rd Place: ₹3,000</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Countdown -->
+      <div class="text-center mt-4">
+        <h3 class="countdown mb-2">Event Starts In: Will Informed!!</h3>
+        <div id="timer" class="small-muted" aria-live="polite">Loading...</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Registration -->
+  <section id="register" class="section bg-dark">
+    <div class="container">
+      <h2 class="text-center mb-4" style="font-family:'Orbitron',sans-serif;color:var(--accent);">Register Your Squad</h2>
+
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <form id="regForm" class="mb-3">
+            <div class="row g-2">
+              <div class="col-md-6">
+                <input required name="teamName" class="form-control" placeholder="Team Name">
+              </div>
+              <div class="col-md-6">
+                <input required name="captainEmail" type="email" class="form-control" placeholder="Captain's Email">
+              </div>
+            </div>
+
+            <div class="row g-2 mt-2">
+              <div class="col-6 col-md-3"><input required name="p1" class="form-control" placeholder="Player 1 UID"></div>
+              <div class="col-6 col-md-3"><input required name="p2" class="form-control" placeholder="Player 2 UID"></div>
+              <div class="col-6 col-md-3"><input required name="p3" class="form-control" placeholder="Player 3 UID"></div>
+              <div class="col-6 col-md-3"><input required name="p4" class="form-control" placeholder="Player 4 UID"></div>
+            </div>
+
+            <div class="mt-2">
+              <textarea name="notes" class="form-control" rows="2" placeholder="Any special notes (e.g., Discord for coordination)"></textarea>
+            </div>
+
+            <div class="d-grid mt-3">
+              <button type="submit" class="btn cta-btn">Submit Registration</button>
+            </div>
+          </form>
+
+          <div id="regMessage" style="display:none"></div>
+
+          <!-- Registered squads list (local) -->
+          <div class="mt-4">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <h5 class="mb-0">Registered Squads</h5>
+              <div>
+                <button id="exportCsv" class="btn btn-sm btn-outline-light">Export CSV</button>
+                <button id="clearRegs" class="btn btn-sm btn-outline-danger ms-2">Clear</button>
+              </div>
+            </div>
+            <div id="registrationsList" class="table-responsive">
+              <table class="table table-sm table-borderless text-white small mb-0">
+                <thead><tr><th>Team</th><th>Captain</th><th>Players</th></tr></thead>
+                <tbody id="regsTbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery" class="section">
+    <div class="container">
+      <h2 class="text-center mb-4" style="font-family:'Orbitron',sans-serif;color:var(--accent);">Event Gallery</h2>
+      <div class="row g-3 gallery">
+        <div class="col-md-4"><img src="/photo/GettyImages-1237931798.webp" alt="action"></div>
+        <div class="col-md-4"><img src="/photo/Free-Fire-India1.webp" alt="action"></div>
+        <div class="col-md-4"><img src="/photo/unnamed.webp" alt="action"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="section bg-dark">
+    <div class="container">
+      <h2 class="text-center mb-4" style="font-family:'Orbitron',sans-serif;color:var(--accent);">Get In Touch</h2>
+
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <form id="contactForm">
+            <div class="row g-2">
+              <div class="col-md-6"><input name="name" required class="form-control" placeholder="Your Name"></div>
+              <div class="col-md-6"><input name="email" type="email" required class="form-control" placeholder="Your Email"></div>
+            </div>
+            <div class="mt-2"><textarea name="message" required class="form-control" rows="3" placeholder="Your Message"></textarea></div>
+            <div class="d-grid mt-3">
+              <button class="btn cta-btn" type="submit">Send Message</button>
+            </div>
+          </form>
+
+          <div id="contactMessage" style="display:none"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container small-muted">&copy; <span id="footerYear"></span> Arena Of Champions. Organized by Abhinav Tiwari & Club. Follow us on <a href="#" style="color:var(--accent);">Instagram</a> | <a href="#" style="color:var(--accent);">Discord</a></div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // ---------- Configuration ----------
+    // Set the official event date/time here (ISO 8601 recommended). Keep in local time.
+    const EVENT_ISO = '2025-10-20T14:00:00'; // change as needed
+
+
+
+//     const menuBtn = document.getElementById('menuToggleBtn');
+// const navLinks = document.getElementById('navLinks');
+// menuBtn.addEventListener('click', () => {
+//   const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+//   menuBtn.setAttribute('aria-expanded', String(!expanded));
+//   navLinks.classList.toggle('show');
+// });
+
+// // close mobile nav when clicking a link
+// navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+//   if (navLinks.classList.contains('show')) {
+//     navLinks.classList.remove('show');
+//     menuBtn.setAttribute('aria-expanded','false');
+//   }
+// }));
+
+
+
+// Mobile nav toggle (robust)
+const menuBtn = document.getElementById('menuToggleBtn');
+const navLinks = document.getElementById('navLinks');
+
+menuBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  const isOpen = navLinks.classList.toggle('show');
+  menuBtn.setAttribute('aria-expanded', String(isOpen));
+});
+
+// Close the mobile menu when any nav item is clicked (good UX)
+navLinks.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    if (navLinks.classList.contains('show')) {
+      navLinks.classList.remove('show');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }
+  });
+});
+
+// Close menu when clicking outside the nav on mobile
+document.addEventListener('click', (ev) => {
+  if (navLinks.classList.contains('show')) {
+    // if click is outside navLinks and outside menuBtn, close it
+    if (!navLinks.contains(ev.target) && !menuBtn.contains(ev.target)) {
+      navLinks.classList.remove('show');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }
+  }
+});
+
+
+
+    // ---------- Countdown Timer ----------
+    function updateTimer(){
+      const eventDate = new Date(EVENT_ISO).getTime();
+      const now = new Date().getTime();
+      const distance = eventDate - now;
+
+      if(distance <= 0){
+        document.getElementById('timer').textContent = 'Event Started!';
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById('timer').textContent = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+    }
+    setInterval(updateTimer, 1000);
+    updateTimer();
+    // show label date
+    document.getElementById('eventDateLabel').textContent = new Date(EVENT_ISO).toLocaleString();
+
+    // ---------- Footer Year ----------
+    document.getElementById('footerYear').textContent = new Date().getFullYear();
+
+    // ---------- Registration (localStorage-backed) ----------
+    const regForm = document.getElementById('regForm');
+    const regMessage = document.getElementById('regMessage');
+    const regsTbody = document.getElementById('regsTbody');
+
+    function loadRegs(){
+      const regs = JSON.parse(localStorage.getItem('igniteregistrations') || '[]');
+      regsTbody.innerHTML = '';
+      regs.forEach(r => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${escapeHtml(r.teamName)}</td><td>${escapeHtml(r.captainEmail)}</td><td>${escapeHtml([r.p1,r.p2,r.p3,r.p4].join(', '))}</td>`;
+        regsTbody.appendChild(tr);
+      });
+    }
+
+    regForm.addEventListener('submit',(e)=>{
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(regForm).entries());
+      const regs = JSON.parse(localStorage.getItem('igniteregistrations') || '[]');
+      regs.push({...data, submittedAt: new Date().toISOString()});
+      localStorage.setItem('igniteregistrations', JSON.stringify(regs));
+      regMessage.innerHTML = '<div class="alert alert-success">Registration successful! A confirmation email will be sent by the organisers.</div>';
+      regMessage.style.display = 'block';
+      regForm.reset();
+      loadRegs();
+      setTimeout(()=> regMessage.style.display='none', 5000);
+    });
+
+    document.getElementById('exportCsv').addEventListener('click', ()=>{
+      const regs = JSON.parse(localStorage.getItem('igniteregistrations') || '[]');
+      if(!regs.length){ alert('No registrations yet'); return; }
+      const header = ['teamName','captainEmail','p1','p2','p3','p4','notes','submittedAt'];
+      const rows = regs.map(r => header.map(h=>`"${(r[h]||'').toString().replace(/"/g,'""')}"`).join(','));
+      const csv = [header.join(','), ...rows].join('\n');
+      const blob = new Blob([csv],{type:'text/csv'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'igniteregistrations.csv'; a.click(); URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('clearRegs').addEventListener('click', ()=>{
+      if(confirm('Clear all stored registrations?')){ localStorage.removeItem('igniteregistrations'); loadRegs(); }
+    });
+
+    loadRegs();
+
+    // ---------- Contact Form (mock) ----------
+    const contactForm = document.getElementById('contactForm');
+    const contactMessage = document.getElementById('contactMessage');
+    contactForm.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(contactForm).entries());
+      // Save to localStorage for organisers to read (mock)
+      const msgs = JSON.parse(localStorage.getItem('ignitecontacts') || '[]');
+      msgs.push({...data, at: new Date().toISOString()});
+      localStorage.setItem('ignitecontacts', JSON.stringify(msgs));
+      contactMessage.innerHTML = '<div class="alert alert-success">Message sent! We will get back to you soon.</div>';
+      contactMessage.style.display = 'block';
+      contactForm.reset();
+      setTimeout(()=> contactMessage.style.display = 'none', 4000);
+    });
+
+    // ---------- Utilities ----------
+    function escapeHtml(unsafe){ return (unsafe + '').replace(/[&<>\"']/g, function(m){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]; }); }
+
+    // ensure internal anchor smooth scroll works for browsers that do not scroll-behavior
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', function(e){
+        const href = this.getAttribute('href'); if(href === '#') return;
+        const el = document.querySelector(href);
+        if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth'}); }
+      });
+    });
+
+  </script>
+</body>
+</html>
